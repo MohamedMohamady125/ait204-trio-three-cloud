@@ -1,0 +1,20 @@
+{
+  "hand_written": {
+    "final_loss": 0.018574,
+    "ms_per_step": 4.593
+  },
+  "torch_builtin": {
+    "final_loss": 0.018042,
+    "ms_per_step": 4.105
+  },
+  "config": {
+    "d_model": 64,
+    "n_heads": 4,
+    "dim_ff": 256,
+    "batch": 32,
+    "seq": 16,
+    "steps": 300,
+    "lr": 0.001,
+    "seed": 42
+  }
+}
