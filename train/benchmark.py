@@ -79,8 +79,10 @@ def main() -> None:
     for name, model in make_models().items():
         curves[name] = train_curve(model, x, y)
         ms = time_single_step(model, x, y)
+        n_params = sum(p.numel() for p in model.parameters())
         results[name] = {"final_loss": round(curves[name][-1], 6),
-                         "ms_per_step": round(ms, 3)}
+                         "ms_per_step": round(ms, 3),
+                         "n_parameters": n_params}
         print(f"{name}: final loss {results[name]['final_loss']} "
               f"{results[name]['ms_per_step']} ms/step", flush=True)
 

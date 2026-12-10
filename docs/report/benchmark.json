@@ -1,11 +1,13 @@
 {
   "hand_written": {
     "final_loss": 0.018574,
-    "ms_per_step": 4.593
+    "ms_per_step": 7.509,
+    "n_parameters": 49984
   },
   "torch_builtin": {
     "final_loss": 0.018042,
-    "ms_per_step": 4.105
+    "ms_per_step": 4.399,
+    "n_parameters": 49984
   },
   "config": {
     "d_model": 64,

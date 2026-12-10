@@ -32,6 +32,20 @@ def test_attention_weights_sum_to_one():
                           atol=1e-5)
 
 
+def test_sqrt_d_scaling_controls_logit_variance():
+    """The 1/sqrt(d_k) divisor exists because Var(q . k) = d_k for
+    unit-variance q, k: unscaled logits have std ~sqrt(d_k) and
+    saturate the softmax; scaled logits have std ~1."""
+    torch.manual_seed(0)
+    d_k = 256
+    q = torch.randn(10_000, d_k)
+    k = torch.randn(10_000, d_k)
+    raw = (q * k).sum(-1)
+    scaled = raw / d_k ** 0.5
+    assert abs(raw.std().item() - d_k ** 0.5) < 2.0       # ~16 for d=256
+    assert abs(scaled.std().item() - 1.0) < 0.1
+
+
 def test_gradient_flows_end_to_end():
     torch.manual_seed(0)
     block = TransformerEncoderBlock(D, H)
