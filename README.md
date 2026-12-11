@@ -122,6 +122,12 @@ times BERT. The maxima tell the deployment story: each model's first
 request pays its weight-loading cost (BERT 6,970 ms, GPT-2 5,290 ms,
 T5 2,856 ms), then settles.
 
+Translated to cost: on one free CPU container, the measured medians
+support roughly four BERT classifications per second, but under one
+GPT-2 continuation and under one T5 summary per second per worker.
+Whoever budgets this product should scale generation horizontally
+and leave understanding tasks on a single box.
+
 **A realistic use case for each.** BERT: triaging inbound support
 tickets by topic and urgency, thousands per hour, where 100 ms
 bidirectional understanding at zero marginal cost beats any
