@@ -175,8 +175,15 @@ def toy_block() -> TransformerEncoderBlock:
     return block
 
 
+class EncoderRequest(TextRequest):
+    positional_encoding: bool = Field(
+        True, description="Add sinusoidal positional encoding before "
+        "the block. Toggle off to see the block treat the words as "
+        "an unordered set.")
+
+
 @app.post("/encoder_attention", tags=["teaching"])
-def encoder_attention(req: TextRequest) -> dict:
+def encoder_attention(req: EncoderRequest) -> dict:
     """Run the hand-written encoder block on the words of a short
     input and return each head's attention matrix."""
     tokens = req.text.split()[:MAX_TOKENS]
@@ -190,7 +197,8 @@ def encoder_attention(req: TextRequest) -> dict:
             int(hashlib.sha256(w.lower().encode()).hexdigest()[:8], 16))
         embeds.append(torch.randn(D_TOY, generator=g))
     x = torch.stack(embeds).unsqueeze(0)
-    x = x + sinusoidal_positional_encoding(len(tokens), D_TOY)
+    if req.positional_encoding:
+        x = x + sinusoidal_positional_encoding(len(tokens), D_TOY)
 
     def run():
         with torch.no_grad():
@@ -203,6 +211,7 @@ def encoder_attention(req: TextRequest) -> dict:
                      f"x{HEADS_TOY} heads", latency)
     return {
         "tokens": tokens,
+        "positional_encoding": req.positional_encoding,
         "n_heads": HEADS_TOY,
         "attention": [[[round(float(v), 5) for v in row]
                        for row in head] for head in weights],
