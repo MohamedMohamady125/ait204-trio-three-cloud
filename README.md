@@ -9,7 +9,7 @@
 **Product Presentation (video):** (link added after recording)
 **Engineering Report:** in this README, [Engineering Report](#engineering-report) below
 **Interactive docs:** https://api-production-2bcce0e8.up.railway.app/docs
-**TrioDeck interface (Product 5B):** (Streamlit URL added after deploy); code in [`ui/app.py`](ui/app.py), targets this repository's Railway service above
+**TrioDeck interface (Product 5B):** https://ait204-trio-three-cloud-lbbs8ptda7kgwqsvwybvpn.streamlit.app; code in [`ui/app.py`](ui/app.py), targets this repository's Railway service above
 
 ## Pitch: the L&D customer scenario
 
